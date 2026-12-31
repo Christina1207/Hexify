@@ -1,0 +1,22 @@
+[project]
+name = "png2svg"
+version = "0.1.0"
+description = "Convert PNG images into scalable hexagonal SVG mosaics."
+readme = "README.md"
+authors = [
+    { name = "Christina Kh", email = "101043589+Christina1207@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.5.1",
+    "marimo>=0.26.1",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+]
+
+[project.scripts]
+png2svg = "png2svg:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
