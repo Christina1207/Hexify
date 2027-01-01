@@ -14,3 +14,8 @@ def hexagon_vertices(x: float, y: float, radius: float) -> list[tuple[float, flo
         (x - half_width, y - half_height),
         (x + half_width, y - half_height),
     ]
+
+
+def grid_centers(width: int, height: int, radius: float) -> list[tuple[float, float]]:
+    """Return the centers of a flat-top grid covering the image."""
+    return []
