@@ -1,5 +1,6 @@
 from math import isfinite
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from png2svg.geometry import grid_centers
 from png2svg.sampling import load_png, sample_hexagon
@@ -33,4 +34,11 @@ def convert_png_to_svg(
 
 def convert_upload(data: bytes, radius: float) -> bytes:
     """Convert an uploaded PNG and return the SVG bytes."""
-    return b""
+    with TemporaryDirectory() as folder:
+        source = Path(folder) / "input.png"
+        output = Path(folder) / "output.svg"
+
+        source.write_bytes(data)
+        convert_png_to_svg(source, output, radius)
+
+        return output.read_bytes()
