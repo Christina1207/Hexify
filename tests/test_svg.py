@@ -19,6 +19,7 @@ def test_add_hexagon():
     assert len(svg) == 1
     polygon = svg[0]
     assert polygon.get("fill") == "#ff8005"
+    assert polygon.get("stroke") == polygon.get("fill")
 
     points = polygon.attrib["points"].split()
     vertices = [tuple(map(float, point.split(","))) for point in points]
