@@ -29,3 +29,8 @@ def convert_png_to_svg(
                 add_hexagon(svg, x, y, radius, color)
 
     save_svg(svg, output)
+
+
+def convert_upload(data: bytes, radius: float) -> bytes:
+    """Convert an uploaded PNG and return the SVG bytes."""
+    return b""

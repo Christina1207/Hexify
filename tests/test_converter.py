@@ -3,7 +3,7 @@ from xml.etree import ElementTree as ET
 import pytest
 from PIL import Image
 
-from png2svg.converter import convert_png_to_svg
+from png2svg.converter import convert_png_to_svg, convert_upload
 
 
 def test_convert_png_to_svg(tmp_path):
@@ -59,3 +59,17 @@ def test_same_path(tmp_path):
 
     with pytest.raises(ValueError, match="output"):
         convert_png_to_svg(source, source)
+
+
+def test_convert_upload(tmp_path):
+    source = tmp_path / "input.png"
+    Image.new("RGB", (4, 1), "red").save(source)
+
+    svg = convert_upload(source.read_bytes(), radius=2)
+
+    assert svg
+
+    root = ET.fromstring(svg)
+
+    assert root.tag == "{http://www.w3.org/2000/svg}svg"
+    assert len(root) == 2
