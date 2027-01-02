@@ -57,3 +57,10 @@ def test_sample_without_pixels():
     image = Image.new("RGB", (5, 3))
 
     assert sample_hexagon(image, 10, 10, 2) is None
+
+
+def test_sample_excludes_rows_outside_hexagon():
+    image = Image.new("RGB", (3, 3), "blue")
+    image.paste("red", (0, 1, 3, 2))
+
+    assert sample_hexagon(image, 1.5, 1.5, 1) == (255, 0, 0)
