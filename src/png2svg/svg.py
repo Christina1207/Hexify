@@ -26,7 +26,7 @@ def add_hexagon(
     r, g, b = color
     fill = f"#{r:02x}{g:02x}{b:02x}"
 
-    ET.SubElement(svg, "polygon", points=points, fill=fill)
+    ET.SubElement(svg, "polygon", points=points, fill=fill, stroke=fill)
 
 
 def save_svg(svg: ET.Element, path: str | Path) -> None:
