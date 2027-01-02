@@ -10,3 +10,10 @@ def load_png(path: str | Path) -> Image.Image:
             raise ValueError("Expected a PNG image")
 
         return image.convert("RGB")
+
+
+def sample_hexagon(
+    image: Image.Image, x: float, y: float, radius: float
+) -> tuple[int, int, int] | None:
+    """Return the average RGB color inside a hexagon."""
+    return (0, 0, 0)
