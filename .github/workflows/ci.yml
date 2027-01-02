@@ -1,6 +1,7 @@
 name: Continuous Integration
 
 on:
+  workflow_call:
   push:
     branches:
       - main
@@ -35,5 +36,18 @@ jobs:
       - name: Check linting
         run: uv run ruff check .
 
-      - name: Run tests
-        run: uv run pytest
+      - name: Build package
+        run: uv build
+
+      - name: Test the wheel
+        run: |
+          uv pip install --reinstall --no-deps dist/*.whl
+          .venv/bin/png2svg --help
+          .venv/bin/pytest --cov=png2svg --cov-report=term-missing
+
+      - name: Save package files
+        uses: actions/upload-artifact@v6
+        with:
+          name: png2svg
+          path: dist/
+          if-no-files-found: error
